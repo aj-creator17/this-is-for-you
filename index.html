@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret of My Heart 💖</title>
+<style>
+  body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(to bottom, #ffb6c1, #ffe4e1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+    color: #800040;
+  }
+  .page {
+    position: absolute;
+    width: 80%;
+    max-width: 500px;
+    padding: 40px;
+    background: rgba(255, 240, 245, 0.95);
+    border-radius: 25px;
+    text-align: center;
+    font-size: 26px;
+    transition: opacity 0.5s, transform 0.5s;
+    opacity: 0;
+    transform: translateY(50px);
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.5);
+  }
+  .active { opacity: 1; transform: translateY(0); z-index: 10; }
+  button {
+    padding: 15px 30px;
+    margin: 15px;
+    font-size: 20px;
+    border-radius: 12px;
+    border: 1px solid #ff1493;
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s;
+    background: #ff69b4;
+    color: white;
+  }
+  button:hover { background: #ff1493; }
+  #message { margin-top: 20px; font-size: 20px; color: #ff1493; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.1);} }
+  .heart { position: fixed; font-size: 24px; animation: floatUp 3s linear forwards; pointer-events:none; }
+  @keyframes floatUp { 0% {opacity:1; transform:translateY(0) scale(1);} 100% {opacity:0; transform:translateY(-200px) scale(1.5);} }
+</style>
+</head>
+<body>
+
+<!-- INTRO PAGE -->
+<div class="page active" id="intro">
+  <h1>💖 Welcome… 💖</h1>
+  <p>Today I have something to tell you… Are you ready? 😏</p>
+  <button onclick="nextPage('intro','q1')">Start 💌</button>
+</div>
+
+<!-- QUESTION 1 -->
+<div class="page" id="q1">
+  <p>Do you secretly like me? 😳💖</p>
+  <button id="yes1" onclick="nextQuestion(1)">Yes 💖</button>
+  <button id="no1" onmouseenter="sabotage('yes1')" onclick="refuseNo(1)">No 😢</button>
+  <div id="message"></div>
+</div>
+
+<!-- QUESTION 2 -->
+<div class="page" id="q2">
+  <p>I’ve been hiding a secret from my heart… Do you want to hear it? 😏💌</p>
+  <button id="yes2" onclick="nextQuestion(2)">Yes 💖</button>
+  <button id="no2" onmouseenter="sabotage('yes2')" onclick="refuseNo(2)">No 😢</button>
+  <div id="message"></div>
+</div>
+
+<!-- QUESTION 3 -->
+<div class="page" id="q3">
+  <p>If I told you, you’d make my heart explode 💥💖… Are you ready?</p>
+  <button id="yes3" onclick="startCountdown()">Yes 💖</button>
+  <button id="no3" onmouseenter="sabotage('yes3')" onclick="refuseNo(3)">No 😢</button>
+  <div id="message"></div>
+</div>
+
+<!-- COUNTDOWN PAGE -->
+<div class="page" id="countdown">
+  <h1>Hold on… 😏💖</h1>
+  <p id="count" style="font-size:48px;">3</p>
+</div>
+
+<!-- RESULT -->
+<div class="page" id="result">
+  <h1>APRIL FOOLS! 😂💔</h1>
+</div>
+
+<script>
+// Page navigation
+function nextPage(currentId, nextId){
+  document.getElementById(currentId).classList.remove('active');
+  document.getElementById(nextId).classList.add('active');
+}
+
+// Next question
+function nextQuestion(current){
+  const next = current + 1;
+  document.getElementById('q'+current).classList.remove('active');
+  document.getElementById('q'+next).classList.add('active');
+}
+
+// Sabotage Yes button
+function sabotage(yesId){
+  const btn = document.getElementById(yesId);
+  btn.style.transform = "scale(1.5) rotate(-10deg)";
+  btn.style.background = "#ff1493";
+  createHeart(btn);
+  setTimeout(()=>{btn.style.transform="scale(1) rotate(0deg)";},500);
+}
+
+// Refuse No
+function refuseNo(q){
+  const msg = document.querySelector("#q"+q+" #message");
+  const messages = ["Are you serious? 😢","Please… I’m begging 💖","Don’t break my heart 💔","Click YES, pretty please! 😭"];
+  msg.innerText = messages[Math.floor(Math.random()*messages.length)];
+}
+
+// Create floating hearts
+function createHeart(btn){
+  const heart = document.createElement('div');
+  heart.className = "heart";
+  heart.innerText = "💖";
+  const rect = btn.getBoundingClientRect();
+  heart.style.left = rect.left + rect.width/2 + "px";
+  heart.style.top = rect.top - 20 + "px";
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove()},3000);
+}
+
+// Countdown before April Fool
+function startCountdown(){
+  document.getElementById('q3').classList.remove('active');
+  const countdown = document.getElementById('countdown');
+  const countEl = document.getElementById('count');
+  countdown.classList.add('active');
+  let counter = 3;
+  const interval = setInterval(()=>{
+    countEl.innerText = counter;
+    counter--;
+    if(counter<0){
+      clearInterval(interval);
+      countdown.classList.remove('active');
+      document.getElementById('result').classList.add('active');
+    }
+  },1000);
+}
+</script>
+
+</body>
+</html>
